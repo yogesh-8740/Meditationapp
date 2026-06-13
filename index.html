@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serenity · Meditation App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Background Video Layer -->
+  <div class="bg-layer">
+    <video id="bg-video" loop muted playsinline>
+      <source src="./video/rain.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <!-- Particle Canvas for ambient effect -->
+  <canvas id="particles"></canvas>
+
+  <!-- App Shell -->
+  <div class="app" id="app">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="13" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <path d="M14 5 C14 5, 8 10, 8 14 C8 18 11 20 14 20 C17 20 20 18 20 14 C20 10 14 5 14 5Z" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+          <circle cx="14" cy="14" r="3" fill="rgba(255,255,255,0.8)"/>
+        </svg>
+        <span>Serenity</span>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-tab active" data-tab="meditate">Meditate</button>
+        <button class="nav-tab" data-tab="breathe">Breathe</button>
+        <button class="nav-tab" data-tab="focus">Focus</button>
+      </nav>
+      <div class="session-count">
+        <span id="session-count">0</span>
+        <small>sessions</small>
+      </div>
+    </header>
+
+    <!-- Main Panel -->
+    <main class="main-content">
+
+      <!-- Left: Scene Picker -->
+      <section class="scene-panel">
+        <p class="panel-label">Scene</p>
+        <div class="scene-list">
+          <button class="scene-btn active" data-sound="./sounds/rain.mp3" data-video="./video/rain.mp4" data-name="Rain" data-color="#4972a1">
+            <span class="scene-icon">
+              <!-- Rain SVG inline -->
+              <svg width="32" height="32" viewBox="0 0 114 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M96.577 40.6278C95.7406 25.4352 82.3336 13.4756 66.3515 14.8196C61.2434 8.9972 53.6964 5.30829 45.2519 5.30829C30.3458 5.30829 18.2124 16.7885 17.4229 31.2293C7.86935 32.9164 0.609009 41.1213 0.609009 50.9944C0.609009 62.094 9.76784 71.0977 21.0695 71.0977H27.3007C30.9239 76.7274 37.2819 80.4962 44.5658 80.4962H92.9257C104.232 80.4962 113.391 71.4925 113.391 60.3929C113.391 50.5197 106.131 42.3149 96.577 40.6278ZM24.2321 61.6992H21.0695C14.9746 61.6992 10.0075 56.8966 10.0075 50.9944C10.0075 41.0414 19.8947 38.7904 26.3985 39.1899C26.1635 32.8177 27.0423 14.7068 45.2519 14.7068C49.796 14.7068 53.3064 15.8816 56.0131 17.7331C47.4464 22.0658 41.4643 30.6372 40.9192 40.6278C31.4173 42.3102 23.546 50.6231 24.2321 61.6992ZM92.9257 71.0977H44.5658C38.4708 71.0977 33.5037 66.2951 33.5037 60.3929C33.5037 50.4399 43.391 48.1889 49.8947 48.5884C49.6598 42.2162 50.5385 24.1053 68.7481 24.1053C86.469 24.1053 88.6212 41.8261 87.6015 48.5837C94.6926 48.0902 103.992 50.6372 103.992 60.3929C103.992 66.2951 99.0254 71.0977 92.9257 71.0977ZM26.8402 108.692L20.2143 102.066L37.0846 85.1955L43.7105 91.8214L26.8402 108.692ZM66.9859 91.8214L60.3599 85.1955L43.4896 102.066L50.1156 108.692L66.9859 91.8214ZM89.8947 91.8214L83.2688 85.1955L66.3985 102.066L73.0244 108.692L89.8947 91.8214Z" fill="white"/>
+              </svg>
+            </span>
+            <span class="scene-name">Rainy Day</span>
+            <span class="scene-mood">Calm · Focus</span>
+          </button>
+
+          <button class="scene-btn" data-sound="./sounds/beach.mp3" data-video="./video/beach.mp4" data-name="Beach" data-color="#a14f49">
+            <span class="scene-icon">
+              <!-- Beach/Sun SVG inline -->
+              <svg width="32" height="32" viewBox="0 0 114 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.7302 61.6992H0.609009V52.3007H19.7302C19.5376 53.8421 19.406 55.4069 19.406 57C19.406 58.593 19.5376 60.1579 19.7302 61.6992ZM33.9878 27.3383L20.4492 13.7998L13.8045 20.4445L27.343 33.9831C29.2744 31.4972 31.5019 29.2697 33.9878 27.3383ZM86.6616 33.9831L100.2 20.4445L93.5554 13.7998L80.0169 27.3383C82.4981 29.2697 84.7256 31.5019 86.6616 33.9831ZM57 19.406C58.593 19.406 60.1579 19.5376 61.6992 19.7302V0.609009H52.3007V19.7302C53.8421 19.5376 55.4069 19.406 57 19.406ZM57 94.594C55.4069 94.594 53.8421 94.4624 52.3007 94.2697V113.391H61.6992V94.2697C60.1579 94.4624 58.593 94.594 57 94.594ZM94.2697 52.3007C94.4624 53.8421 94.594 55.4069 94.594 57C94.594 58.593 94.4624 60.1579 94.2697 61.6992H113.391V52.3007H94.2697ZM80.0169 86.6616L93.5507 100.195L100.2 93.5507L86.6663 80.0169C84.7303 82.4981 82.5028 84.7256 80.0169 86.6616ZM27.3383 80.0122L13.8045 93.546L20.4492 100.191L33.9831 86.657C31.5019 84.7256 29.2697 82.4981 27.3383 80.0122ZM38.203 57C38.203 67.3665 46.6334 75.797 57 75.797C67.3665 75.797 75.797 67.3665 75.797 57C75.797 46.6334 67.3665 38.203 57 38.203C46.6334 38.203 38.203 46.6334 38.203 57ZM85.1955 57C85.1955 72.5733 72.5733 85.1955 57 85.1955C41.4267 85.1955 28.8045 72.5733 28.8045 57C28.8045 41.4267 41.4267 28.8045 57 28.8045C72.5733 28.8045 85.1955 41.4267 85.1955 57Z" fill="white"/>
+              </svg>
+            </span>
+            <span class="scene-name">Beach Waves</span>
+            <span class="scene-mood">Peaceful · Rest</span>
+          </button>
+
+          <!-- Extra "Forest" placeholder (same audio as rain for demo) -->
+          <button class="scene-btn" data-sound="./sounds/rain.mp3" data-video="./video/rain.mp4" data-name="Forest" data-color="#2d7a4f">
+            <span class="scene-icon">
+              <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="50,5 90,75 10,75" fill="rgba(255,255,255,0.85)"/>
+                <polygon points="50,25 85,85 15,85" fill="rgba(255,255,255,0.6)"/>
+                <rect x="42" y="80" width="16" height="18" fill="rgba(255,255,255,0.9)"/>
+              </svg>
+            </span>
+            <span class="scene-name">Deep Forest</span>
+            <span class="scene-mood">Ground · Presence</span>
+          </button>
+
+          <!-- "Night" placeholder -->
+          <button class="scene-btn" data-sound="./sounds/beach.mp3" data-video="./video/beach.mp4" data-name="Night" data-color="#2a1f6b">
+            <span class="scene-icon">
+              <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M55 10 C30 15 15 35 20 60 C25 85 50 95 72 85 C48 80 30 62 35 40 C38 25 48 15 55 10Z" fill="rgba(255,255,255,0.9)"/>
+                <circle cx="70" cy="18" r="4" fill="white"/>
+                <circle cx="80" cy="30" r="2.5" fill="white"/>
+                <circle cx="62" cy="10" r="2" fill="white"/>
+              </svg>
+            </span>
+            <span class="scene-name">Still Night</span>
+            <span class="scene-mood">Deep · Sleep</span>
+          </button>
+        </div>
+
+        <!-- Volume Control -->
+        <div class="volume-control">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" />
+          <span id="volume-val">80%</span>
+        </div>
+      </section>
+
+      <!-- Centre: Player -->
+      <section class="player-section">
+        <div class="scene-label-display">
+          <span id="current-scene-name">Rainy Day</span>
+          <span class="dot-sep">·</span>
+          <span id="current-scene-mood">Calm · Focus</span>
+        </div>
+
+        <!-- Ring Player -->
+        <div class="ring-player" id="ring-player">
+          <!-- Pulse rings (ambient) -->
+          <div class="pulse-ring ring-1"></div>
+          <div class="pulse-ring ring-2"></div>
+
+          <!-- SVG Progress Ring -->
+          <svg class="progress-svg" viewBox="0 0 453 453" xmlns="http://www.w3.org/2000/svg">
+            <circle class="track-circle" cx="226.5" cy="226.5" r="200"/>
+            <circle class="progress-circle" id="progress-circle" cx="226.5" cy="226.5" r="200"/>
+          </svg>
+
+          <!-- Audio -->
+          <audio id="song" loop>
+            <source src="./sounds/rain.mp3" />
+          </audio>
+
+          <!-- Play/Pause Button -->
+          <button class="play-btn" id="play-btn" aria-label="Play">
+            <svg class="icon-play" viewBox="0 0 68 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M68 39L0.5 77.97L0.5 0.03L68 39Z" fill="white"/>
+            </svg>
+            <svg class="icon-pause hidden" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="28" height="90" fill="white"/>
+              <rect x="62" width="28" height="90" fill="white"/>
+            </svg>
+          </button>
+
+          <!-- Time in centre -->
+          <div class="time-display" id="time-display">
+            <span id="time-text">10:00</span>
+            <small>remaining</small>
+          </div>
+        </div>
+
+        <!-- Time Select -->
+        <div class="time-select">
+          <button class="time-btn" data-time="120">2 min</button>
+          <button class="time-btn" data-time="300">5 min</button>
+          <button class="time-btn active" data-time="600">10 min</button>
+          <button class="time-btn" data-time="900">15 min</button>
+          <button class="time-btn" data-time="1800">30 min</button>
+        </div>
+
+        <!-- Progress Info -->
+        <div class="progress-info">
+          <span id="elapsed-time">0:00 elapsed</span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+          <span id="total-time">10:00 total</span>
+        </div>
+      </section>
+
+      <!-- Right: Info Panel -->
+      <section class="info-panel">
+        <p class="panel-label">Your Session</p>
+
+        <!-- Breath guide -->
+        <div class="breath-guide" id="breath-guide">
+          <div class="breath-orb" id="breath-orb"></div>
+          <p class="breath-label" id="breath-label">Breathe In</p>
+          <p class="breath-sub">Follow the orb rhythm</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-icon">🕯️</span>
+            <span class="stat-val" id="stat-streak">0</span>
+            <span class="stat-key">Day Streak</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">⏱️</span>
+            <span class="stat-val" id="stat-total-mins">0</span>
+            <span class="stat-key">Total Mins</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🌿</span>
+            <span class="stat-val" id="stat-sessions">0</span>
+            <span class="stat-key">Sessions</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🌙</span>
+            <span class="stat-val" id="stat-longest">0</span>
+            <span class="stat-key">Longest (min)</span>
+          </div>
+        </div>
+
+        <!-- Affirmation -->
+        <div class="affirmation-card" id="affirmation-card">
+          <p class="affirmation-text" id="affirmation-text">"Stillness is not the absence of life, but the presence of peace."</p>
+          <button class="refresh-quote" id="refresh-quote" title="New quote">↺</button>
+        </div>
+
+        <!-- Session complete toast (hidden) -->
+        <div class="session-toast hidden" id="session-toast">
+          <span>✨ Session complete!</span>
+          <button id="toast-close">×</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>Serenity · Find your inner calm</span>
+      <span>·</span>
+      <span>Press <kbd>Space</kbd> to play / pause</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
